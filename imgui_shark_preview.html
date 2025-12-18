@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shark Solutions by Bleed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        body.menu-unlocked {
+            overflow-y: auto;
+        }
+
+        .menu-container {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+
+        .menu-container.unlocked {
+            display: block;
+        }
+
+        .menu-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%);
+            padding: 15px 20px;
+            border-bottom: 1px solid #4a2d6e;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-header div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .menu-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .menu-content {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #b794f6;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-label {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            background: #252525;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #555;
+        }
+
+        input[type="text"]::placeholder {
+            color: #666;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #3a2d5f 0%, #2a2a2a 100%);
+            border: 1px solid #4a2d6e;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #4a3d6f 0%, #333 100%);
+            border-color: #5a3d7e;
+        }
+
+        .btn:active {
+            background: #2a2a2a;
+        }
+
+        .player-list {
+            background: #1e1e1e;
+            border: 1px solid #2a2a2a;
+            border-radius: 4px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            color: #ccc;
+            font-size: 13px;
+            border-bottom: 1px solid #252525;
+        }
+
+        .player-item:last-child {
+            border-bottom: none;
+        }
+
+        .player-item:hover {
+            background: #252525;
+        }
+
+        .player-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .copy-btn {
+            padding: 4px 12px;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 3px;
+            color: #aaa;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #3a2d5f;
+            border-color: #4a2d6e;
+            color: #fff;
+        }
+
+        .join-btn {
+            padding: 4px 12px;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 3px;
+            color: #aaa;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .join-btn:hover {
+            background: #5a3d7e;
+            border-color: #6a4d8e;
+            color: #fff;
+        }
+
+        .separator {
+            height: 1px;
+            background: #2a2a2a;
+            margin: 20px 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        .shark-icon {
+            font-size: 20px;
+        }
+
+        .link-btn {
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #5a3d7e 0%, #3a2d5f 100%);
+            border: 1px solid #6a4d8e;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .link-btn:hover {
+            background: linear-gradient(135deg, #6a4d8e 0%, #4a3d6f 100%);
+            border-color: #7a5d9e;
+            transform: scale(1.05);
+        }
+
+        .link-btn.linked {
+            background: linear-gradient(135deg, #2d5f2d 0%, #1d4f1d 100%);
+            border-color: #3d6f3d;
+        }
+
+        .success-modal, .error-modal, .loading-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .success-modal.show, .error-modal.show, .loading-modal.show {
+            display: flex;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #1a2a1a 0%, #1a1a1a 100%);
+            border: 2px solid #2d5f2d;
+            border-radius: 8px;
+            padding: 25px;
+            width: 400px;
+            box-shadow: 0 8px 32px rgba(45, 95, 45, 0.5);
+        }
+
+        .success-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .success-icon {
+            font-size: 24px;
+        }
+
+        .success-title {
+            color: #44ff44;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .success-message {
+            color: #ccc;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .success-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #2d5f2d 0%, #1d4f1d 100%);
+            border: 1px solid #3d6f3d;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .success-btn:hover {
+            background: linear-gradient(135deg, #3d6f3d 0%, #2d5f2d 100%);
+            border-color: #4d7f4d;
+        }
+
+        .error-box {
+            background: linear-gradient(135deg, #2a1a1a 0%, #1a1a1a 100%);
+            border: 2px solid #8b0000;
+            border-radius: 8px;
+            padding: 25px;
+            width: 400px;
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.5);
+        }
+
+        .error-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .error-icon {
+            font-size: 24px;
+        }
+
+        .error-title {
+            color: #ff4444;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .error-code {
+            color: #ff6666;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            color: #ccc;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .error-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #8b0000 0%, #5a0000 100%);
+            border: 1px solid #aa0000;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .error-btn:hover {
+            background: linear-gradient(135deg, #aa0000 0%, #6a0000 100%);
+            border-color: #cc0000;
+        }
+
+        .loading-box {
+            background: linear-gradient(135deg, #1a1a2e 0%, #1a1a1a 100%);
+            border: 2px solid #4a2d6e;
+            border-radius: 8px;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(74, 45, 110, 0.5);
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #2a2a2a;
+            border-top: 4px solid #8a5fc7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #b794f6;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .loading-subtext {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .loading-timer {
+            color: #b794f6;
+            font-size: 14px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .link-error-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .link-error-modal.show {
+            display: flex;
+        }
+
+        .link-error-box {
+            background: linear-gradient(135deg, #2a1a1a 0%, #1a1a1a 100%);
+            border: 2px solid #8b0000;
+            border-radius: 8px;
+            padding: 25px;
+            width: 400px;
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.5);
+        }
+
+        .link-error-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .link-error-icon {
+            font-size: 24px;
+        }
+
+        .link-error-title {
+            color: #ff4444;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .link-error-message {
+            color: #ccc;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .link-error-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #8b0000 0%, #5a0000 100%);
+            border: 1px solid #aa0000;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .link-error-btn:hover {
+            background: linear-gradient(135deg, #aa0000 0%, #6a0000 100%);
+            border-color: #cc0000;
+        }
+
+        /* Key System Styles */
+        .key-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .key-overlay.hidden {
+            display: none;
+        }
+
+        .key-box {
+            background: linear-gradient(135deg, #1a1a2e 0%, #1a1a1a 100%);
+            border: 2px solid #4a2d6e;
+            border-radius: 8px;
+            padding: 40px;
+            width: 450px;
+            box-shadow: 0 8px 32px rgba(74, 45, 110, 0.7);
+            text-align: center;
+        }
+
+        .key-title {
+            color: #b794f6;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .key-subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .key-input-group {
+            margin-bottom: 20px;
+        }
+
+        .key-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #252525;
+            border: 2px solid #4a2d6e;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .key-input:focus {
+            border-color: #6a4d8e;
+            box-shadow: 0 0 10px rgba(106, 77, 142, 0.3);
+        }
+
+        .key-input::placeholder {
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .key-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #5a3d7e 0%, #3a2d5f 100%);
+            border: 2px solid #6a4d8e;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .key-submit-btn:hover {
+            background: linear-gradient(135deg, #6a4d8e 0%, #4a3d6f 100%);
+            border-color: #7a5d9e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(106, 77, 142, 0.4);
+        }
+
+        .key-error {
+            color: #ff4444;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .key-error.show {
+            display: block;
+        }
+
+        .key-info {
+            color: #666;
+            font-size: 11px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Key System Overlay -->
+    <div class="key-overlay" id="keyOverlay">
+        <div class="key-box">
+            <div class="key-title">🦈 Shark Solutions</div>
+            <div class="key-subtitle">Enter your activation key to continue</div>
+            <div class="key-input-group">
+                <input type="text" class="key-input" id="keyInput" placeholder="Enter your key..." maxlength="50">
+            </div>
+            <button class="key-submit-btn" onclick="validateKey()">Activate</button>
+            <div class="key-error" id="keyError">❌ Invalid key. Please check your key and try again.</div>
+            <div class="key-info">Contact support if you need a valid key</div>
+        </div>
+    </div>
+
+    <div class="menu-container" id="menuContainer">
+        <div class="menu-header">
+            <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
+                <span class="shark-icon">🦈</span>
+                <span class="menu-title">Shark Solutions by Bleed</span>
+            </div>
+            <button class="link-btn" id="linkBtn" onclick="linkRoblox()">Link</button>
+        </div>
+        
+        <div class="menu-content">
+            <!-- Join Players Section -->
+            <div class="section">
+                <div class="section-title">Join Players</div>
+                <div class="input-group">
+                    <label class="input-label">Player ID:</label>
+                    <input type="text" placeholder="Enter player ID...">
+                </div>
+                <button class="btn" onclick="joinPlayerMain()">Join Player</button>
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- 10 Last Secret Section -->
+            <div class="section">
+                <div class="section-title">10 Last Secret</div>
+                <div class="player-list">
+                    <div class="player-item">
+                        <span>Player_001</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_001')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_001')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_002</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_002')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_002')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_003</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_003')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_003')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_004</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_004')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_004')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_005</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_005')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_005')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_006</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_006')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_006')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_007</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_007')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_007')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_008</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_008')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_008')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_009</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_009')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_009')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Player_010</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Player_010')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Player_010')">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- 10 Last Bayonet Section -->
+            <div class="section">
+                <div class="section-title">10 Last Bayonet</div>
+                <div class="player-list">
+                    <div class="player-item">
+                        <span>Bayonet_01</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_01')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_01')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_02</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_02')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_02')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_03</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_03')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_03')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_04</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_04')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_04')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_05</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_05')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_05')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_06</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_06')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_06')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_07</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_07')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_07')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_08</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_08')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_08')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_09</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_09')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_09')">Join</button>
+                        </div>
+                    </div>
+                    <div class="player-item">
+                        <span>Bayonet_10</span>
+                        <div class="player-actions">
+                            <button class="copy-btn" onclick="copyText('Bayonet_10')">Copy</button>
+                            <button class="join-btn" onclick="joinPlayer('Bayonet_10')">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- Check Inventory Section -->
+            <div class="section">
+                <div class="section-title">Check Inventory</div>
+                <div class="input-group">
+                    <label class="input-label">Search Player:</label>
+                    <input type="text" placeholder="Enter username...">
+                </div>
+                <button class="btn">Check Inventory</button>
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- Snipe Players Section -->
+            <div class="section">
+                <div class="section-title">Snipe Players</div>
+                <div class="input-group">
+                    <label class="input-label">Player Name:</label>
+                    <input type="text" placeholder="Enter player name...">
+                </div>
+                <button class="btn" onclick="joinPlayerMain()">Join</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link Error Modal -->
+    <div class="link-error-modal" id="linkErrorModal">
+        <div class="link-error-box">
+            <div class="link-error-header">
+                <span class="link-error-icon">🔒</span>
+                <span class="link-error-title">Not Linked</span>
+            </div>
+            <div class="link-error-message">
+                You must link to Roblox before joining players.
+                <br><br>
+                Please click the "LINK" button in the top right corner first.
+            </div>
+            <button class="link-error-btn" onclick="closeLinkError()">OK</button>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="loading-modal" id="loadingModal">
+        <div class="loading-box">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Joining Player...</div>
+            <div class="loading-subtext">Connecting to Roblox servers</div>
+            <div class="loading-timer" id="loadingTimer">0s</div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-box">
+            <div class="success-header">
+                <span class="success-icon">✓</span>
+                <span class="success-title">Connection Successful</span>
+            </div>
+            <div class="success-message">
+                Successfully joined the player!
+                <br><br>
+                You are now connected to the Roblox server.
+            </div>
+            <button class="success-btn" onclick="closeSuccess()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="error-modal" id="errorModal">
+        <div class="error-box">
+            <div class="error-header">
+                <span class="error-icon">⚠️</span>
+                <span class="error-title">Connection Error</span>
+            </div>
+            <div class="error-code">ERROR 0X7869056</div>
+            <div class="error-message">
+                Failed to join player. The connection to Roblox servers was interrupted.
+                <br><br>
+                Please try to restart the tool and try again.
+            </div>
+            <button class="error-btn" onclick="closeError()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Valid keys (not logged to console)
+        const validKeys = [
+            'SHARK-7T6H-FKZ7-M4X9',
+            'SHARK-9X2K-MF7H-ZA8L',
+            'SHARK-4Z7H-9MFX-K2P5',
+            'SHARK-8KXH-7M9Z-F2N6',
+            'SHARK-2M9Z-K7XF-H4Q8',
+            'SHARK-6H7Z-KX9M-2FW3'
+        ];
+
+        let loadingInterval;
+        let loadingStartTime;
+        let isLinked = false;
+
+        // Key validation
+        function validateKey() {
+            const input = document.getElementById('keyInput').value.toUpperCase().trim();
+            const errorDiv = document.getElementById('keyError');
+            
+            if (validKeys.includes(input)) {
+                // Valid key - hide overlay and show menu
+                document.getElementById('keyOverlay').classList.add('hidden');
+                document.getElementById('menuContainer').classList.add('unlocked');
+                document.body.classList.add('menu-unlocked');
+                errorDiv.classList.remove('show');
+            } else {
+                // Invalid key - show error
+                errorDiv.classList.add('show');
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('keyInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                validateKey();
+            }
+        });
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#2d5f2d';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#2a2a2a';
+                }, 1000);
+            });
+        }
+
+        function joinPlayer(playerName) {
+            if (!isLinked) {
+                document.getElementById('linkErrorModal').classList.add('show');
+                return;
+            }
+            showLoadingThenSuccess();
+        }
+
+        function joinPlayerMain() {
+            if (!isLinked) {
+                document.getElementById('linkErrorModal').classList.add('show');
+                return;
+            }
+            showLoadingThenSuccess();
+        }
+
+        function showLoadingThenSuccess() {
+            const randomDuration = Math.floor(Math.random() * (40 - 10 + 1)) + 10;
+            
+            document.getElementById('loadingModal').classList.add('show');
+            
+            loadingStartTime = Date.now();
+            loadingInterval = setInterval(updateLoadingTimer, 100);
+            
+            // Show error after random duration (100% error rate)
+            setTimeout(() => {
+                clearInterval(loadingInterval);
+                document.getElementById('loadingModal').classList.remove('show');
+                document.getElementById('errorModal').classList.add('show');
+            }, randomDuration * 1000);
+        }
+
+        function updateLoadingTimer() {
+            const elapsed = Math.floor((Date.now() - loadingStartTime) / 1000);
+            document.getElementById('loadingTimer').textContent = elapsed + 's';
+        }
+
+        function closeError() {
+            document.getElementById('errorModal').classList.remove('show');
+        }
+
+        function closeSuccess() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+
+        function closeLinkError() {
+            document.getElementById('linkErrorModal').classList.remove('show');
+        }
+
+        function linkRoblox() {
+            const btn = document.getElementById('linkBtn');
+            btn.textContent = 'Linking...';
+            btn.style.background = 'linear-gradient(135deg, #7a5d9e 0%, #5a4d7e 100%)';
+            
+            setTimeout(() => {
+                btn.textContent = 'Successful link to Roblox';
+                btn.classList.add('linked');
+                isLinked = true; // Activate link status
+                
+                setTimeout(() => {
+                    btn.textContent = 'Linked ✓';
+                }, 2000);
+            }, 1000);
+        }
+
+        document.getElementById('errorModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeError();
+            }
+        });
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccess();
+            }
+        });
+
+        document.getElementById('linkErrorModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLinkError();
+            }
+        });
+    </script>
+</body>
+</html>
